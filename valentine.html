@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Be My Valentine ❤️</title>
+
+<style>
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Comic Sans MS', cursive;
+    color: white;
+    text-align: center;
+    overflow-x: hidden;
+
+    /* Romantic background */
+    background:
+        linear-gradient(rgba(0,0,0,0.45), rgba(0,0,0,0.45)),
+        url("sunset.jpeg");
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+}
+
+h1 {
+    margin-top: 50px;
+    font-size: 3em;
+    text-shadow: 2px 2px 12px rgba(255,0,80,0.8);
+}
+
+.section {
+    margin: 80px auto;
+    max-width: 900px;
+    padding: 20px;
+}
+
+.buttons {
+    margin-top: 40px;
+    position: relative;
+    height: 160px;
+}
+
+button {
+    font-size: 1.2em;
+    padding: 15px 30px;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    margin: 10px;
+    background: #ff1e56;
+    color: white;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.5);
+    transition: transform 0.2s;
+}
+
+button:hover {
+    transform: scale(1.05);
+}
+
+#noBtn {
+    background: white;
+    color: #ff1e56;
+    position: absolute;
+}
+
+/* Quiz */
+.quiz {
+    background: rgba(255,255,255,0.15);
+    border-radius: 25px;
+    padding: 40px;
+    backdrop-filter: blur(6px);
+}
+
+.quiz p {
+    font-size: 1.3em;
+}
+
+/* Photos */
+.photos img {
+    width: 400px;
+    height: 500px;
+    object-fit: cover;
+    border-radius: 20px;
+    margin: 15px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.6);
+}
+
+/* Floating hearts */
+.heart {
+    position: fixed;
+    bottom: -30px;
+    font-size: 24px;
+    animation: floatUp 9s linear infinite;
+    opacity: 0.8;
+}
+
+@keyframes floatUp {
+    from { transform: translateY(0); opacity: 1; }
+    to { transform: translateY(-120vh); opacity: 0; }
+}
+
+/* Dramatic popup */
+.popup {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.75);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 999;
+}
+
+.popup-content {
+    background: linear-gradient(135deg, #ff4d6d, #ffb3c6);
+    color: white;
+    padding: 40px;
+    border-radius: 30px;
+    max-width: 80%;
+    font-size: 1.8em;
+    box-shadow: 0 0 40px rgba(255,30,86,0.9);
+    animation: popIn 0.5s ease;
+}
+
+@keyframes popIn {
+    from { transform: scale(0.7); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
+</style>
+</head>
+
+<body>
+
+<h1>Will You Be My Valentine? ❤️</h1>
+
+<div class="buttons">
+    <button onclick="yesClicked()">YES 💖</button>
+    <button id="noBtn">NO 💔</button>
+</div>
+
+<!-- QUIZ -->
+<div class="section quiz" id="quiz" style="display:none;">
+    <h2>💞 Valentine Quiz 💞</h2>
+
+    <p>1. Who fell in love first?</p>
+    <button onclick="showPopup('It was YOU 😘<br>And I loved every second of it 💕')">You</button>
+    <button onclick="showPopup('Hmm… maybe 😏 but I fell harder 💖')">Me</button>
+
+    <p>2. What do I love most about you?</p>
+    <button onclick="showPopup('Your smile owns my heart 🥹❤️')">Your smile</button>
+    <button onclick="showPopup('Your hugs feel like home 🤍')">Your hugs</button>
+
+    <p>3. Will you be my Valentine forever?</p>
+    <button onclick="showPopup('Forever starts now 💍❤️ I love you')">Yes</button>
+    <button onclick="showPopup('Nice try 😈 The answer is YES')">No</button>
+</div>
+
+<!-- PHOTOS -->
+<div class="section photos">
+    <h2>📸 Our Memories 📸</h2>
+    <img src="Image_1.jpg">
+    <img src="Image_2.jpg">
+    <img src="Image_3.jpg">
+    <img src="Image_4.jpg">
+    <img src="Image_5.jpg">
+    <img src="Image_6.jpg">
+    <img src="Image_7.jpg">
+    <img src="Image_8.jpg">
+    <img src="Image_9.jpg">
+    <img src="Image_10.jpg">
+    <img src="Image_11.jpg">
+    <img src="Image_12.jpg">
+    <img src="Image_13.jpg">
+</div>
+
+<!-- POPUP -->
+<div class="popup" id="popup" onclick="closePopup()">
+    <div class="popup-content" id="popupText"></div>
+</div>
+
+<script>
+/* NO button runs away */
+const noBtn = document.getElementById("noBtn");
+noBtn.addEventListener("mouseover", () => {
+    noBtn.style.left = Math.random() * 300 + "px";
+    noBtn.style.top = Math.random() * 120 + "px";
+});
+
+/* YES clicked */
+function yesClicked() {
+    // Show dramatic popup instead of alert
+    showPopup("YAYYY 💖 You said YES!!");
+
+    // Wait a moment to let the popup be seen
+    setTimeout(() => {
+        // Hide the YES/NO buttons
+        document.querySelector(".buttons").style.display = "none";
+
+        // Update the main heading
+        document.querySelector("h1").innerText = "Happy Valentine’s Day ❤️";
+
+        // Show the quiz section
+        document.getElementById("quiz").style.display = "block";
+
+        // Scroll smoothly to the quiz
+        window.scrollTo({
+            top: document.getElementById("quiz").offsetTop,
+            behavior: "smooth"
+        });
+
+        // Automatically close the popup after 2 seconds
+        setTimeout(closePopup, 2000);
+    }, 1000); // 1-second delay for dramatic effect
+}
+
+
+/* Dramatic popup */
+function showPopup(text) {
+    document.getElementById("popupText").innerHTML = text;
+    document.getElementById("popup").style.display = "flex";
+}
+
+function closePopup() {
+    document.getElementById("popup").style.display = "none";
+}
+
+/* Floating ❤️ */
+setInterval(() => {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "❤️";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = (Math.random() * 18 + 18) + "px";
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 9000);
+}, 500);
+</script>
+
+</body>
+</html>
